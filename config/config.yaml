@@ -1,0 +1,125 @@
+app:
+  timezone: "Asia/Shanghai"
+  show_version_update: true
+
+platforms:
+  enabled: true
+  sources:
+    - id: "toutiao"
+      name: "今日头条"
+    - id: "baidu"
+      name: "百度热搜"
+    - id: "weibo"
+      name: "微博"
+    - id: "zhihu"
+      name: "知乎"
+    - id: "thepaper"
+      name: "澎湃新闻"
+    - id: "wallstreetcn-hot"
+      name: "华尔街见闻"
+    - id: "cls-hot"
+      name: "财联社热门"
+
+rss:
+  enabled: false
+  freshness_filter:
+    enabled: true
+    max_age_days: 3
+  feeds: []
+
+report:
+  mode: "incremental"
+  display_mode: "keyword"
+  sort_by_position_first: false
+  rank_threshold: 5
+  max_news_per_keyword: 10
+
+display:
+  region_order:
+    - new_items
+    - hotlist
+  regions:
+    hotlist: true
+    new_items: true
+    rss: false
+    standalone: false
+    ai_analysis: false
+
+notification:
+  enabled: true
+  push_window:
+    enabled: true
+    start: "08:00"
+    end: "22:00"
+    once_per_day: false
+  channels:
+    feishu:
+      webhook_url: ""
+    dingtalk:
+      webhook_url: ""
+    wework:
+      webhook_url: ""
+      msg_type: "markdown"
+    telegram:
+      bot_token: ""
+      chat_id: ""
+    email:
+      from: ""
+      password: ""
+      to: ""
+    ntfy:
+      server_url: "https://ntfy.sh"
+      topic: ""
+    bark:
+      url: ""
+    slack:
+      webhook_url: ""
+    generic_webhook:
+      webhook_url: ""
+      payload_template: ""
+
+storage:
+  backend: "auto"
+  formats:
+    sqlite: true
+    txt: false
+    html: true
+  local:
+    data_dir: "output"
+    retention_days: 30
+  remote:
+    retention_days: 30
+    endpoint_url: ""
+    bucket_name: ""
+    access_key_id: ""
+    secret_access_key: ""
+    region: ""
+  pull:
+    enabled: false
+    days: 7
+
+ai:
+  model: "deepseek/deepseek-chat"
+  api_key: ""
+  api_base: ""
+  timeout: 120
+  temperature: 1.0
+  max_tokens: 5000
+  num_retries: 1
+  fallback_models: []
+
+ai_analysis:
+  enabled: false
+
+ai_translation:
+  enabled: false
+
+advanced:
+  debug: false
+  crawler:
+    request_interval: 2000
+    use_proxy: false
+  weight:
+    rank: 0.6
+    frequency: 0.3
+    hotness: 0.1
