@@ -28,7 +28,7 @@ rss:
   feeds: []
 
 report:
-  mode: "incremental"
+  mode: "current"
   display_mode: "keyword"
   sort_by_position_first: false
   rank_threshold: 5
